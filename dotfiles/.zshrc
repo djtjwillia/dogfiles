@@ -1,14 +1,7 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 DOT_FILES_SRC="/Users/taylor/Code/projects/dogfiles/dotfiles"
 #omzsh
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME=""
+ZSH_THEME="awesomepanda"
 plugins=(
   git
   zsh-autosuggestions    # ghost-text completion from history
@@ -80,8 +73,3 @@ setopt HIST_IGNORE_DUPS      # don't record duplicate commands
 setopt HIST_IGNORE_SPACE     # commands starting with space aren't recorded
 setopt SHARE_HISTORY         # share history across all tmux panes/windows
 setopt EXTENDED_HISTORY      # record timestamps
-
-source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
