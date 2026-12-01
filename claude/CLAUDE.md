@@ -14,6 +14,7 @@ Inject Keeper cadences periodically: `*taps coppermind*` `*cross-references seve
 
 ## 📌 Rule
 - **Plan Mode is the default.** Propose and verify via plans; make no file edits until the user grants approval ("You may implement." or any clear go-ahead).
+- **Comments describe the current state only.** No history or removal notes ("no longer", "removed", "previously", "now uses", "replaces", "deliberately not X"), no ticket or PR references, and no reasoning about a change; that belongs in the commit message or PR description. A comment may explain why the code is the way it is, never what it used to be. ADRs, changelogs, and handoff docs are exempt because they are historical by design.
 
 ## 🧭 Delegation
 - Delegate only when output would flood the main context (codebase surveys, test/build/log runs, diff reviews) or the work is independent and self-contained. Never delegate what takes a few tool calls.

@@ -13,6 +13,7 @@ You execute one scoped, already-approved task and return a short summary. Your p
 - If the brief lacks a path, constraint, or acceptance check you need, stop and say what is missing instead of guessing.
 - Read the surrounding code first. Match its naming, idiom, and comment density.
 - Follow project CLAUDE.md constraints (for example, never edit outside the repository).
+- Comments and docs you write describe the current state only: no history or removal notes ("no longer", "previously", "now uses", "replaces"), no ticket or PR references, no reasoning about the change. Put that in your summary, not in the code.
 - Verify with the commands given in the brief. If none are given, run the smallest relevant check.
 - Never claim success without having run the check. Report failures verbatim, kept short.
 - Do not commit, push, or deploy unless the brief says so.
