@@ -45,7 +45,7 @@ The mirror-vs-additive split is deliberate. `~/.claude` is co-tenanted with skil
 
 ```
 brew:bundle → brew:upgrade → dotfiles:sync → tools:zshrc → config:git
-→ tools:iterm2 → tools:p10k → tools:tmux → tools:dev-script
+→ tools:iterm2 → tools:tmux → tools:dev-script
 → tools:claude → tools:claude-skills → tools:herdr → tools:node
 ```
 
@@ -68,7 +68,7 @@ Every target is idempotent — re-running `task init` is safe at any time.
 - `task dotfiles:sync` / `task dotfiles:pull` — push repo dotfiles to `~/.dotfiles`, or pull live edits back into the repo.
 - `task brew:bundle` / `task brew:dump` / `task brew:upgrade` — install from, refresh, or upgrade the Brewfile.
 - `task config:git` — install base gitconfig + per-identity includes + `allowed_signers`.
-- `task tools:zshrc | tmux | p10k | iterm2 | dev-script | herdr | node` — install individual dotfiles/tools.
+- `task tools:zshrc | tmux | iterm2 | dev-script | herdr | node` — install individual dotfiles/tools.
 - `task tools:claude` / `task tools:claude-skills` / `task tools:claude-skills-external` — sync Claude config, agents mirror, and commands, repo-owned skills, and external skills respectively.
 - `task daily-note` (and `daily-note:vault | wispr-plugin | things-mcp`) — opt-in Obsidian daily-note setup for the work Mac; not part of `task init`. See [`docs/daily-note.md`](docs/daily-note.md).
 - `task tools:claude-skills-chat-zip` — zip the claude.ai-chat / Claude Desktop skill variants in `claude/skills-chat/` for manual upload (not part of `task init`).
