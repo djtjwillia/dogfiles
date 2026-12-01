@@ -28,7 +28,6 @@ alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 
 #filesystem viewing
-# no --icons: icons need a Nerd Font, which this setup deliberately does not require
 alias ls='eza'
 alias ll='eza -la --git'
 alias lt='eza --tree --level=2'
