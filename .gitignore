@@ -28,3 +28,6 @@ id_*
 things-sync.json
 daily-note/vault/.obsidian/plugins/granola-sync/data.json
 daily-note/vault/.obsidian/workspace*.json
+
+# Machine-local data (MCP tool inventories and generated permission fragments). Never commit.
+local/
