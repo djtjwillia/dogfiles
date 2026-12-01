@@ -457,6 +457,47 @@ tasks:
           echo "[claude] Synced hooks/ (additive) to $dest/hooks/"
         fi
 
+  bundle:
+    desc: Build the client Claude bundle into dist/ (generated from claude/ + claude/client/; no deploy)
+    cmds:
+      - bash scripts/build-client-bundle.sh
+
+  "bundle:test":
+    desc: Build the client bundle and test install/uninstall against a throwaway HOME
+    cmds:
+      - bash tests/bundle/install.test.sh
+
+  "mcp:gen":
+    desc: Generate local/mcp-permissions.local.json from local/mcp-inventory.txt (SERVERS=a,b,c)
+    vars:
+      SERVERS: '{{.SERVERS | default "gitlab-mcp,atlassian-mcp,slack-mcp"}}'
+    cmds:
+      - |
+        set -euo pipefail
+        if [ ! -f local/mcp-inventory.txt ]; then
+          echo "local/mcp-inventory.txt not found." >&2
+          echo "Run /mcp-inventory on the target machine, paste the 'Paste-ready list' into local/mcp-inventory.txt (gitignored), then re-run: task mcp:gen SERVERS=a,b,c" >&2
+          exit 1
+        fi
+        bash scripts/gen-mcp-permissions.sh --inventory local/mcp-inventory.txt --servers '{{.SERVERS}}'
+
+  "mcp:test":
+    desc: Test the MCP permissions generator against a synthetic inventory
+    cmds:
+      - bash tests/mcp/gen.test.sh
+
+  "hooks:test":
+    desc: Run all hook tests (tests/hooks/*.test.sh)
+    cmds:
+      - |
+        set -euo pipefail
+        rc=0
+        for t in tests/hooks/*.test.sh; do
+          echo "[hooks:test] $t"
+          bash "$t" || rc=1
+        done
+        exit "$rc"
+
   "tools:claude-skills":
     desc: Sync Claude skills into ~/.claude/skills (additive top-level, per-skill mirror)
     cmds:
