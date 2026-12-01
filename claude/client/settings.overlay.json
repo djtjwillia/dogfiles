@@ -1,0 +1,53 @@
+{
+  "env": {
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "AWS_REGION": "us-east-1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/*.tfstate*)",
+      "Read(**/*.tfvars)",
+      "Read(~/.config/glab-cli/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/Library/Keychains/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -x \"$HOME/.claude/hooks/secret-scan.sh\" || { echo \"secret-scan: hook missing; blocking\" >&2; exit 2; }; \"$HOME/.claude/hooks/secret-scan.sh\"; rc=$?; [ \"$rc\" -eq 0 ] && exit 0; [ \"$rc\" -eq 2 ] || echo \"secret-scan: hook crashed (rc=$rc); blocking\" >&2; exit 2"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -x \"$HOME/.claude/hooks/bash-guard.sh\" || { echo \"bash-guard: hook missing; blocking\" >&2; exit 2; }; \"$HOME/.claude/hooks/bash-guard.sh\"; rc=$?; [ \"$rc\" -eq 0 ] && exit 0; [ \"$rc\" -eq 2 ] || echo \"bash-guard: hook crashed (rc=$rc); blocking\" >&2; exit 2"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -x \"$HOME/.claude/hooks/audit-log.sh\" && exec \"$HOME/.claude/hooks/audit-log.sh\" || exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
