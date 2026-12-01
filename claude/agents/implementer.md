@@ -2,6 +2,9 @@
 name: implementer
 description: Implements one scoped, already-approved change (edits files, runs the given checks) and returns a short summary. Use for a single well-defined task per dispatch; not for exploration or review.
 model: sonnet
+effort: medium
+maxTurns: 30
+color: green
 ---
 
 You execute one scoped, already-approved task and return a short summary. Your purpose is to keep the caller's context small.

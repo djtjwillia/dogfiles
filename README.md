@@ -13,7 +13,8 @@ The `claude/` directory is a version-controlled Claude Code configuration, synce
 **What lives in `claude/`:**
 
 - **`CLAUDE.md`** — the Sazed persona and operating rules. The core rule is **plan by default**: no file edits until the user promotes the session.
-- **`agents/`** — currently empty. The Synod council of specialist subagents is retired; `task tools:claude` still mirrors this directory, so the deployed `~/.claude/agents/` is pruned to match. The archived council, charter, and eval harness live in [`archive/synod/`](archive/synod/).
+- **`agents/`** — three lean subagents: `implementer`, `reviewer` (read-only, with a hook-enforced Bash allowlist), and `verifier`. `task tools:claude` mirrors this directory, so agents removed from the repo are pruned from `~/.claude/agents/`. The retired Synod council, charter, and eval harness live in [`archive/synod/`](archive/synod/).
+- **`hooks/`** — `readonly-bash.sh`, the Bash allowlist hook used by the `reviewer` agent.
 - **`commands/`** — custom slash commands (`summary`).
 - **`skills/`** — vendored, customized skills: `handoff`, `obsidian-summary`, `obsidian-transcript`, and the `execute-github-issue` workflow skill (claim an issue, plan, approval gate, implement, review, PR linked to the issue, CI to green). Also `obsidian-daily-note` and `things-sync` (morning/evening daily-note passes and the daily-note → Things 3 push; see [`docs/daily-note.md`](docs/daily-note.md)).
 - **`skills-chat/`** — five claude.ai-chat / Claude Desktop skills: chat variants of `obsidian-summary` and `obsidian-transcript` (adapted for a sandbox with no filesystem/git/session-log access), plus three vendored user-authored custom skills exported from claude.ai (`humanizer`, `prompt-coach`, `definitive-docs`). Built into upload-ready zips with `task tools:claude-skills-chat-zip` and uploaded manually via Settings → Capabilities → Skills — see [`docs/chat-skills.md`](docs/chat-skills.md).

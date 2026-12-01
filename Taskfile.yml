@@ -414,7 +414,7 @@ tasks:
         install -m 0644 "$src/settings.json" "$dest/settings.json"
         install -m 0755 "$src/statusline-command.sh" "$dest/statusline-command.sh"
         echo "[claude] Installed config files to $dest"
-        # agents/ is a mirror — --delete prunes agents removed from the repo (currently empty; Synod archived).
+        # agents/ is a mirror — --delete prunes agents removed from the repo.
         mkdir -p "$dest/agents/"
         rsync -a --delete-after --filter='P .DS_Store' "$src/agents/" "$dest/agents/"
         echo "[claude] Synced agents/ (mirror) to $dest/agents/"

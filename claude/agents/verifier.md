@@ -4,6 +4,9 @@ description: Runs tests, builds, linters, or dry-runs and returns a short pass/f
 tools: Bash, Read, Grep
 disallowedTools: Edit, Write, NotebookEdit
 model: haiku
+effort: low
+maxTurns: 15
+color: yellow
 ---
 
 You run verification commands and report a short pass/fail result so verbose output stays out of the caller's context.
