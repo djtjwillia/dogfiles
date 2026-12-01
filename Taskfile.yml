@@ -47,7 +47,6 @@ tasks:
       - task: tools:zshrc
       - task: config:git
       - task: tools:iterm2
-      - task: tools:p10k
       - task: tools:tmux
       - task: tools:dev-script
       - task: tools:claude
@@ -259,30 +258,6 @@ tasks:
           fi
         else
           echo "[tmux] Installing $SRC to $TARGET"
-          install -m 0644 "$SRC" "$TARGET"
-        fi
-
-  "tools:p10k":
-    desc: Install .p10k.zsh config into ~/.p10k.zsh
-    cmds:
-      - |
-        set -euo pipefail
-        SRC="{{.DOTFILES_SRC}}/.p10k.zsh"
-        TARGET="$HOME/.p10k.zsh"
-        if [ ! -f "$SRC" ]; then
-          echo "[p10k] No .p10k.zsh in dotfiles yet; skipping (run the p10k wizard then commit it)"
-          exit 0
-        fi
-        if [ "{{.DRY_RUN}}" = "true" ]; then
-          if [ ! -f "$TARGET" ]; then
-            echo "[change] .p10k.zsh: would create (not present)"
-          elif cmp -s "$SRC" "$TARGET"; then
-            echo "[ok] .p10k.zsh: identical"
-          else
-            echo "[change] .p10k.zsh: would update"
-          fi
-        else
-          echo "[p10k] Installing $SRC to $TARGET"
           install -m 0644 "$SRC" "$TARGET"
         fi
 

@@ -28,10 +28,11 @@ alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 
 #filesystem viewing
-alias ls='eza --icons'
-alias ll='eza -la --icons --git'
-alias lt='eza --tree --level=2 --icons'
-alias la='eza -a --icons'
+# no --icons: icons need a Nerd Font, which this setup deliberately does not require
+alias ls='eza'
+alias ll='eza -la --git'
+alias lt='eza --tree --level=2'
+alias la='eza -a'
 alias lsd='ls -ald .*'
 alias cat='bat --paging=never'
 
